@@ -10,6 +10,8 @@
 void init_shell_dirs(void);
 void display_prompt(void);
 int update_cwd(const char *new_dir);
+int change_dir_only(const char *new_dir);
+void set_prev_dir(const char *dir);
 const char* get_home_dir(void);
 const char* get_current_dir(void);
 const char* get_prev_dir(void);

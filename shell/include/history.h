@@ -8,5 +8,6 @@ void print_history(void);
 void clear_history(void);
 char *get_history_command(int index);
 int is_log_command(const char *command);
+void save_history_on_exit(void);
 
 #endif

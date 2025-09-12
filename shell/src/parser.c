@@ -1,11 +1,11 @@
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
-#include "parser.h"
+#include "../include/parser.h"
 static const char *p;
 static void skip_ws()
 {
-    while (*p && isspace(*p)) // skips the whitespaces
+    while (*p && isspace(*p)) 
     {
         p++;
     }
@@ -15,7 +15,6 @@ static int match_char(char c)
     skip_ws();
     if (*p == c)
     {
-        printf("[match_char] Matched '%c'\n", c);
         p++;
         return 1;
     }
@@ -29,7 +28,6 @@ static int name()
         p++;
     if (p > start)
     {
-        printf("[name] Matched: '%.*s'\n", (int)(p - start), start);
         return 1;
     }
     p = start;

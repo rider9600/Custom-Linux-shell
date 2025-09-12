@@ -1,30 +1,41 @@
+# Makefile for C Shell Project
+
 CC = gcc
 CFLAGS = -std=c99 -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=700 \
-         -Wall -Wextra -Werror -Wno-unused-parameter -fno-asm -g \
-         -Iinclude
+         -Wall -Wextra -Werror -Wno-unused-parameter -fno-asm
+INCLUDE = -Iinclude
 
+SRCDIR = src
+OBJDIR = src
+BINDIR = .
+
+SOURCES = \
+    $(SRCDIR)/main.c \
+    $(SRCDIR)/prompt.c \
+    $(SRCDIR)/parser.c \
+    $(SRCDIR)/new_parser.c \
+    $(SRCDIR)/executor.c \
+    $(SRCDIR)/background.c \
+    $(SRCDIR)/history.c \
+    $(SRCDIR)/activities.c \
+    $(SRCDIR)/job_control.c \
+    $(SRCDIR)/signals.c \
+    $(SRCDIR)/builtin.c \
+    $(SRCDIR)/redirection.c \
+    $(SRCDIR)/ping_cmd.c
+
+OBJECTS = $(SOURCES:.c=.o)
 TARGET = shell.out
-SRC_DIR = src
-OBJ_DIR = src
-INC_DIR = include
 
-SOURCES = $(SRC_DIR)/main.c \
-          $(SRC_DIR)/parser.c \
-          $(SRC_DIR)/prompt.c \
-          $(SRC_DIR)/builtin.c \
-          $(SRC_DIR)/history.c
-
-OBJECTS = $(SOURCES:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
+.PHONY: all clean
 
 all: $(TARGET)
 
 $(TARGET): $(OBJECTS)
-	$(CC) $(CFLAGS) $(OBJECTS) -o $(TARGET)
+	$(CC) $(CFLAGS) $(INCLUDE) -o $(BINDIR)/$@ $^
 
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c $(INC_DIR)/%.h
-	$(CC) $(CFLAGS) -c $< -o $@
+$(SRCDIR)/%.o: $(SRCDIR)/%.c include/*.h
+	$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
 
 clean:
-	rm -f $(OBJECTS) $(TARGET) .shell_history
-
-.PHONY: all clean
+	rm -f $(SRCDIR)/*.o $(BINDIR)/$(TARGET)
