@@ -1,0 +1,58 @@
+rm -f src/*.o ./shell.out
+gcc -std=c99 -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=700 -Wall -Wextra -Werror -Wno-unused-parameter -fno-asm -Iinclude -c src/main.c -o src/main.o
+gcc -std=c99 -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=700 -Wall -Wextra -Werror -Wno-unused-parameter -fno-asm -Iinclude -c src/prompt.c -o src/prompt.o
+gcc -std=c99 -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=700 -Wall -Wextra -Werror -Wno-unused-parameter -fno-asm -Iinclude -c src/parser.c -o src/parser.o
+gcc -std=c99 -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=700 -Wall -Wextra -Werror -Wno-unused-parameter -fno-asm -Iinclude -c src/new_parser.c -o src/new_parser.o
+gcc -std=c99 -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=700 -Wall -Wextra -Werror -Wno-unused-parameter -fno-asm -Iinclude -c src/executor.c -o src/executor.o
+gcc -std=c99 -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=700 -Wall -Wextra -Werror -Wno-unused-parameter -fno-asm -Iinclude -c src/background.c -o src/background.o
+gcc -std=c99 -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=700 -Wall -Wextra -Werror -Wno-unused-parameter -fno-asm -Iinclude -c src/history.c -o src/history.o
+gcc -std=c99 -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=700 -Wall -Wextra -Werror -Wno-unused-parameter -fno-asm -Iinclude -c src/activities.c -o src/activities.o
+gcc -std=c99 -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=700 -Wall -Wextra -Werror -Wno-unused-parameter -fno-asm -Iinclude -c src/job_control.c -o src/job_control.o
+gcc -std=c99 -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=700 -Wall -Wextra -Werror -Wno-unused-parameter -fno-asm -Iinclude -c src/signals.c -o src/signals.o
+gcc -std=c99 -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=700 -Wall -Wextra -Werror -Wno-unused-parameter -fno-asm -Iinclude -c src/builtin.c -o src/builtin.o
+gcc -std=c99 -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=700 -Wall -Wextra -Werror -Wno-unused-parameter -fno-asm -Iinclude -c src/redirection.c -o src/redirection.o
+gcc -std=c99 -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=700 -Wall -Wextra -Werror -Wno-unused-parameter -fno-asm -Iinclude -c src/ping_cmd.c -o src/ping_cmd.o
+gcc -std=c99 -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=700 -Wall -Wextra -Werror -Wno-unused-parameter -fno-asm -Iinclude -o ./shell.out src/main.o src/prompt.o src/parser.o src/new_parser.o src/executor.o src/background.o src/history.o src/activities.o src/job_control.o src/signals.o src/builtin.o src/redirection.o src/ping_cmd.o
+/usr/bin/ld: src/activities.o: in function `init_process_list':
+activities.c:(.text+0x0): multiple definition of `init_process_list'; src/background.o:background.c:(.text+0x0): first defined here
+/usr/bin/ld: src/activities.o: in function `add_process':
+activities.c:(.text+0x16): multiple definition of `add_process'; src/background.o:background.c:(.text+0x16): first defined here
+/usr/bin/ld: src/activities.o: in function `remove_process':
+activities.c:(.text+0x98): multiple definition of `remove_process'; src/background.o:background.c:(.text+0x98): first defined here
+/usr/bin/ld: src/activities.o: in function `update_process_state':
+activities.c:(.text+0x11a): multiple definition of `update_process_state'; src/background.o:background.c:(.text+0x11a): first defined here
+/usr/bin/ld: src/activities.o: in function `cleanup_terminated_processes':
+activities.c:(.text+0x161): multiple definition of `cleanup_terminated_processes'; src/background.o:background.c:(.text+0x161): first defined here
+/usr/bin/ld: src/activities.o: in function `handle_activities':
+activities.c:(.text+0x29b): multiple definition of `handle_activities'; src/background.o:background.c:(.text+0x29b): first defined here
+/usr/bin/ld: src/activities.o: in function `kill_all_processes':
+activities.c:(.text+0x459): multiple definition of `kill_all_processes'; src/background.o:background.c:(.text+0x459): first defined here
+/usr/bin/ld: src/main.o: in function `main':
+main.c:(.text+0x38): undefined reference to `setup_background_handlers'
+/usr/bin/ld: main.c:(.text+0x47): undefined reference to `reap_background_jobs'
+/usr/bin/ld: src/executor.o: in function `execute_background':
+executor.c:(.text+0x1aa2): undefined reference to `add_background_job'
+collect2: error: ld returned 1 exit status
+make: *** [Makefile:35: shell.out] Error 1
+gcc -std=c99 -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=700 -Wall -Wextra -Werror -Wno-unused-parameter -fno-asm -Iinclude -o ./shell.out src/main.o src/prompt.o src/parser.o src/new_parser.o src/executor.o src/background.o src/history.o src/activities.o src/job_control.o src/signals.o src/builtin.o src/redirection.o src/ping_cmd.o
+/usr/bin/ld: src/activities.o: in function `init_process_list':
+activities.c:(.text+0x0): multiple definition of `init_process_list'; src/background.o:background.c:(.text+0x0): first defined here
+/usr/bin/ld: src/activities.o: in function `add_process':
+activities.c:(.text+0x16): multiple definition of `add_process'; src/background.o:background.c:(.text+0x16): first defined here
+/usr/bin/ld: src/activities.o: in function `remove_process':
+activities.c:(.text+0x98): multiple definition of `remove_process'; src/background.o:background.c:(.text+0x98): first defined here
+/usr/bin/ld: src/activities.o: in function `update_process_state':
+activities.c:(.text+0x11a): multiple definition of `update_process_state'; src/background.o:background.c:(.text+0x11a): first defined here
+/usr/bin/ld: src/activities.o: in function `cleanup_terminated_processes':
+activities.c:(.text+0x161): multiple definition of `cleanup_terminated_processes'; src/background.o:background.c:(.text+0x161): first defined here
+/usr/bin/ld: src/activities.o: in function `handle_activities':
+activities.c:(.text+0x29b): multiple definition of `handle_activities'; src/background.o:background.c:(.text+0x29b): first defined here
+/usr/bin/ld: src/activities.o: in function `kill_all_processes':
+activities.c:(.text+0x459): multiple definition of `kill_all_processes'; src/background.o:background.c:(.text+0x459): first defined here
+/usr/bin/ld: src/main.o: in function `main':
+main.c:(.text+0x38): undefined reference to `setup_background_handlers'
+/usr/bin/ld: main.c:(.text+0x47): undefined reference to `reap_background_jobs'
+/usr/bin/ld: src/executor.o: in function `execute_background':
+executor.c:(.text+0x1aa2): undefined reference to `add_background_job'
+collect2: error: ld returned 1 exit status
+make: *** [Makefile:35: shell.out] Error 1
